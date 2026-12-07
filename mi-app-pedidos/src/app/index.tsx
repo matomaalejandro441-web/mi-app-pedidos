@@ -13,13 +13,24 @@ import { ThemedText } from '../components/ThemedText';
 
 export default function Index() {
 
-  const [cantidad, setCantidad] = useState(1);
+  const [cantidadHamburguesa, setCantidadHamburguesa] = useState(1);
+  const [cantidadPizza, setCantidadPizza] = useState(0);
+
   const colorScheme = useColorScheme();
-
-  const precio = 18000;
-  const total = cantidad * precio;
-
   const oscuro = colorScheme === 'dark';
+
+  const precioHamburguesa = 18000;
+  const precioPizza = 22000;
+
+  const totalHamburguesa = cantidadHamburguesa * precioHamburguesa;
+  const totalPizza = cantidadPizza * precioPizza;
+
+  const total = totalHamburguesa + totalPizza;
+
+  const limpiarPedido = () => {
+    setCantidadHamburguesa(0);
+    setCantidadPizza(0);
+  };
 
   return (
     <ThemedView style={styles.container}>
@@ -31,8 +42,10 @@ export default function Index() {
         </ThemedText>
 
         <ThemedText style={styles.subtitulo}>
-          ¡Disfruta de nuestras hamburguesas!
+          ¡Disfruta de nuestros productos!
         </ThemedText>
+
+        {/* PRODUCTO 1: HAMBURGUESA */}
 
         <View style={[
           styles.card,
@@ -62,8 +75,12 @@ export default function Index() {
 
             <TouchableOpacity
               style={styles.boton}
+              accessibilityRole="button"
+              accessibilityLabel="Disminuir hamburguesas"
               onPress={() =>
-                setCantidad(Math.max(0, cantidad - 1))
+                setCantidadHamburguesa(
+                  Math.max(0, cantidadHamburguesa - 1)
+                )
               }
             >
               <ThemedText style={styles.textoBoton}>
@@ -72,30 +89,87 @@ export default function Index() {
             </TouchableOpacity>
 
             <ThemedText style={styles.cantidadTexto}>
-              {cantidad}
+              {cantidadHamburguesa}
             </ThemedText>
 
             <TouchableOpacity
               style={styles.boton}
-              onPress={() => setCantidad(cantidad + 1)}
+              accessibilityRole="button"
+              accessibilityLabel="Aumentar hamburguesas"
+              onPress={() =>
+                setCantidadHamburguesa(cantidadHamburguesa + 1)
+              }
             >
               <ThemedText style={styles.textoBoton}>
                 +
               </ThemedText>
             </TouchableOpacity>
 
+          </View>
+
+        </View>
+
+        {/* PRODUCTO 2: PIZZA */}
+
+        <View style={[
+          styles.card,
+          { backgroundColor: oscuro ? '#242424' : '#ffffff' }
+        ]}>
+
+          <View style={styles.iconoProducto}>
+            <ThemedText style={styles.emoji}>
+              🍕
+            </ThemedText>
+          </View>
+
+          <ThemedText style={styles.nombreProducto}>
+            Pizza Personal
+          </ThemedText>
+
+          <ThemedText style={styles.precio}>
+            $22.000 COP
+          </ThemedText>
+
+          <ThemedText style={styles.descripcion}>
+            Deliciosa pizza con queso,
+            tomate y pepperoni.
+          </ThemedText>
+
+          <View style={styles.controles}>
+
             <TouchableOpacity
-              style={styles.botonLimpiar}
-              onPress={() => setCantidad(0)}
+              style={styles.boton}
+              accessibilityRole="button"
+              accessibilityLabel="Disminuir pizzas"
+              onPress={() =>
+                setCantidadPizza(Math.max(0, cantidadPizza - 1))
+              }
             >
-              <ThemedText style={styles.textoLimpiar}>
-                Limpiar pedido
+              <ThemedText style={styles.textoBoton}>
+                -
+              </ThemedText>
+            </TouchableOpacity>
+
+            <ThemedText style={styles.cantidadTexto}>
+              {cantidadPizza}
+            </ThemedText>
+
+            <TouchableOpacity
+              style={styles.boton}
+              accessibilityRole="button"
+              accessibilityLabel="Aumentar pizzas"
+              onPress={() => setCantidadPizza(cantidadPizza + 1)}
+            >
+              <ThemedText style={styles.textoBoton}>
+                +
               </ThemedText>
             </TouchableOpacity>
 
           </View>
 
         </View>
+
+        {/* RESUMEN DEL PEDIDO */}
 
         <View style={[
           styles.resumenCard,
@@ -107,18 +181,39 @@ export default function Index() {
           </ThemedText>
 
           <ThemedText>
-            Producto: Hamburguesa Clásica
+            🍔 Hamburguesas: {cantidadHamburguesa}
           </ThemedText>
 
           <ThemedText>
-            Cantidad: {cantidad}
+            Subtotal: ${totalHamburguesa.toLocaleString('es-CO')} COP
+          </ThemedText>
+
+          <View style={styles.separador} />
+
+          <ThemedText>
+            🍕 Pizzas: {cantidadPizza}
+          </ThemedText>
+
+          <ThemedText>
+            Subtotal: ${totalPizza.toLocaleString('es-CO')} COP
           </ThemedText>
 
           <View style={styles.separador} />
 
           <ThemedText style={styles.total}>
-            Total a pagar: ${total.toLocaleString('es-CO')} COP
+            TOTAL A PAGAR: ${total.toLocaleString('es-CO')} COP
           </ThemedText>
+
+          <TouchableOpacity
+            style={styles.botonLimpiar}
+            accessibilityRole="button"
+            accessibilityLabel="Limpiar todo el pedido"
+            onPress={limpiarPedido}
+          >
+            <ThemedText style={styles.textoLimpiar}>
+              Limpiar pedido
+            </ThemedText>
+          </TouchableOpacity>
 
         </View>
 
@@ -136,14 +231,15 @@ const styles = StyleSheet.create({
 
   contenido: {
     flexGrow: 1,
-    justifyContent: 'center',
     padding: 20,
+    paddingBottom: 40,
   },
 
   titulo: {
     fontSize: 28,
     fontWeight: 'bold',
     textAlign: 'center',
+    marginTop: 20,
     marginBottom: 8,
   },
 
@@ -161,6 +257,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#888888',
     elevation: 3,
+    marginBottom: 20,
   },
 
   iconoProducto: {
@@ -222,7 +319,7 @@ const styles = StyleSheet.create({
   },
 
   resumenCard: {
-    marginTop: 22,
+    marginTop: 5,
     padding: 20,
     borderRadius: 12,
     borderWidth: 1,
@@ -243,24 +340,24 @@ const styles = StyleSheet.create({
   },
 
   total: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: 'bold',
     color: '#2e7d32',
   },
 
-botonLimpiar: {
-  backgroundColor: '#c62828',
-  paddingHorizontal: 20,
-  paddingVertical: 10,
-  borderRadius: 8,
-  marginTop: 20,
-},
+  botonLimpiar: {
+    backgroundColor: '#c62828',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 8,
+    marginTop: 10,
+    alignItems: 'center',
+  },
 
-textoLimpiar: {
-  color: '#ffffff',
-  fontSize: 15,
-  fontWeight: 'bold',
-},
+  textoLimpiar: {
+    color: '#ffffff',
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
 
 });
-
