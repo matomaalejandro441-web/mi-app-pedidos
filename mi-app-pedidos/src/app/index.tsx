@@ -84,6 +84,15 @@ export default function Index() {
               </ThemedText>
             </TouchableOpacity>
 
+            <TouchableOpacity
+              style={styles.botonLimpiar}
+              onPress={() => setCantidad(0)}
+            >
+              <ThemedText style={styles.textoLimpiar}>
+                Limpiar pedido
+              </ThemedText>
+            </TouchableOpacity>
+
           </View>
 
         </View>
@@ -239,4 +248,19 @@ const styles = StyleSheet.create({
     color: '#2e7d32',
   },
 
+botonLimpiar: {
+  backgroundColor: '#c62828',
+  paddingHorizontal: 20,
+  paddingVertical: 10,
+  borderRadius: 8,
+  marginTop: 20,
+},
+
+textoLimpiar: {
+  color: '#ffffff',
+  fontSize: 15,
+  fontWeight: 'bold',
+},
+
 });
+
