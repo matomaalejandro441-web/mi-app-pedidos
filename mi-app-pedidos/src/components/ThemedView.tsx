@@ -13,6 +13,7 @@ interface ThemedViewProps {
   style?: StyleProp<ViewStyle>;
 }
 
+
 export function ThemedView({
   children,
   style
@@ -37,7 +38,5 @@ export function ThemedView({
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: {},
 });

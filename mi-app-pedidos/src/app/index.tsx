@@ -1,65 +1,98 @@
 
 import React, { useState } from 'react';
 import {
-  View,
-  Text,
   StyleSheet,
-  TouchableOpacity
+  TouchableOpacity,
+  View,
+  useColorScheme
 } from 'react-native';
+
+import { ThemedView } from '../components/ThemedView';
+import { ThemedText } from '../components/ThemedText';
 
 export default function Index() {
 
   const [cantidad, setCantidad] = useState(1);
+  const colorScheme = useColorScheme();
+
+  const precio = 18000;
+  const total = cantidad * precio;
 
   return (
-    <View style={styles.container}>
+    <ThemedView style={styles.container}>
 
-      <Text style={styles.titulo}>
+      <ThemedText style={styles.titulo}>
         Mi App de Pedidos
-      </Text>
+      </ThemedText>
 
-      <View style={styles.card}>
+      <ThemedView
+        style={[
+          styles.card,
+          {
+            backgroundColor:
+              colorScheme === 'dark' ? '#242424' : '#ffffff'
+          }
+        ]}
+      >
 
-        <Text style={styles.nombreProducto}>
+        <ThemedText style={styles.nombreProducto}>
           Hamburguesa Clásica
-        </Text>
+        </ThemedText>
 
-        <Text style={styles.precio}>
+        <ThemedText style={styles.precio}>
           $18.000 COP
-        </Text>
+        </ThemedText>
 
-        <Text style={styles.descripcion}>
+        <ThemedText style={styles.descripcion}>
           Deliciosa hamburguesa con carne,
           queso, tomate y lechuga.
-        </Text>
+        </ThemedText>
 
         <View style={styles.controles}>
 
           <TouchableOpacity
             style={styles.boton}
-            onPress={() => setCantidad(
-              Math.max(0, cantidad - 1)
-            )}
+            onPress={() =>
+              setCantidad(Math.max(0, cantidad - 1))
+            }
           >
-            <Text style={styles.textoBoton}>-</Text>
+            <ThemedText style={styles.textoBoton}>
+              -
+            </ThemedText>
           </TouchableOpacity>
 
-          <Text style={styles.cantidadTexto}>
+          <ThemedText style={styles.cantidadTexto}>
             {cantidad}
-          </Text>
+          </ThemedText>
 
           <TouchableOpacity
             style={styles.boton}
             onPress={() => setCantidad(cantidad + 1)}
           >
-            <Text style={styles.textoBoton}>+</Text>
+            <ThemedText style={styles.textoBoton}>
+              +
+            </ThemedText>
           </TouchableOpacity>
 
         </View>
 
-      </View>
+        <View style={styles.resumenCard}>
+          <ThemedText style={styles.resumenTitulo}>
+            Resumen del Pedido
+          </ThemedText>
 
-    </View>
+          <ThemedText>
+            Cantidad total: {cantidad}
+          </ThemedText>
+
+          <ThemedText style={styles.total}>
+            Total a pagar: ${total.toLocaleString('es-CO')} COP
+          </ThemedText>
+        </View>
+
+      </ThemedView>
+
+    </ThemedView>
   );
 }
 
@@ -67,7 +100,6 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
@@ -77,16 +109,15 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: 'bold',
     marginBottom: 25,
-    color: '#333',
   },
 
   card: {
-    backgroundColor: '#fff',
     padding: 25,
     borderRadius: 12,
     width: '100%',
     alignItems: 'center',
-    elevation: 4,
+    borderWidth: 1,
+    borderColor: '#888',
   },
 
   nombreProducto: {
@@ -104,7 +135,7 @@ const styles = StyleSheet.create({
 
   descripcion: {
     fontSize: 15,
-    color: '#666',
+    opacity: 0.7,
     textAlign: 'center',
     marginBottom: 20,
   },
@@ -123,7 +154,7 @@ const styles = StyleSheet.create({
   },
 
   textoBoton: {
-    color: '#fff',
+    color: '#ffffff',
     fontSize: 22,
     fontWeight: 'bold',
   },
@@ -131,6 +162,28 @@ const styles = StyleSheet.create({
   cantidadTexto: {
     fontSize: 22,
     fontWeight: 'bold',
+  },
+
+  resumenCard: {
+    marginTop: 20,
+    padding: 15,
+    borderRadius: 8,
+    width: '100%',
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    borderColor: '#2e7d32',
+    gap: 8,
+  },
+
+  resumenTitulo: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+
+  total: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#2e7d32',
   },
 
 });
