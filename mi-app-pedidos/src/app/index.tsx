@@ -1,8 +1,16 @@
 
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity
+} from 'react-native';
 
 export default function Index() {
+
+  const [cantidad, setCantidad] = useState(1);
+
   return (
     <View style={styles.container}>
 
@@ -25,6 +33,30 @@ export default function Index() {
           queso, tomate y lechuga.
         </Text>
 
+        <View style={styles.controles}>
+
+          <TouchableOpacity
+            style={styles.boton}
+            onPress={() => setCantidad(
+              Math.max(0, cantidad - 1)
+            )}
+          >
+            <Text style={styles.textoBoton}>-</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.cantidadTexto}>
+            {cantidad}
+          </Text>
+
+          <TouchableOpacity
+            style={styles.boton}
+            onPress={() => setCantidad(cantidad + 1)}
+          >
+            <Text style={styles.textoBoton}>+</Text>
+          </TouchableOpacity>
+
+        </View>
+
       </View>
 
     </View>
@@ -32,6 +64,7 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
@@ -73,5 +106,31 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#666',
     textAlign: 'center',
+    marginBottom: 20,
   },
+
+  controles: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15,
+  },
+
+  boton: {
+    backgroundColor: '#2e7d32',
+    paddingHorizontal: 18,
+    paddingVertical: 8,
+    borderRadius: 5,
+  },
+
+  textoBoton: {
+    color: '#fff',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
+  cantidadTexto: {
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+
 });
