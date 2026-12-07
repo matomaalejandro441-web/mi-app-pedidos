@@ -1,56 +1,138 @@
-# Welcome to your Expo app 👋
+# 🍔 Mi App de Pedidos
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 📌 Descripción del proyecto
 
-## Get started
+Mi App de Pedidos es una aplicación móvil desarrollada con React Native y Expo, que permite visualizar un producto, seleccionar la cantidad deseada y calcular automáticamente el valor total del pedido.
 
-1. Install dependencies
+El proyecto busca implementar componentes reutilizables y una interfaz adaptable a los temas claro y oscuro del dispositivo.
 
-   ```bash
-   npm install
-   ```
+## 🎯 Objetivo
 
-2. Start the app
+Desarrollar una aplicación de pedidos utilizando React Native, aplicando componentes visuales, manejo de estados y diseño adaptable mediante componentes temáticos.
 
-   ```bash
-   npx expo start
-   ```
+## 🛠️ Tecnologías utilizadas
 
-In the output, you'll find options to open the app in a
+- **React Native:** desarrollo de interfaces móviles.
+- **Expo:** entorno de desarrollo para aplicaciones móviles.
+- **TypeScript:** lenguaje utilizado para el desarrollo.
+- **Expo Router:** navegación de la aplicación.
+- **React Hooks (useState):** manejo de estados.
+- **StyleSheet:** creación y organización de estilos.
+- **Git y GitHub:** control de versiones del proyecto.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📱 Funcionalidades principales
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1. Visualización de la hamburguesa clásica.
+2. Presentación del precio del producto.
+3. Botón para aumentar la cantidad de productos.
+4. Botón para disminuir la cantidad de productos.
+5. Control para evitar cantidades negativas.
+6. Resumen del pedido.
+7. Cálculo automático del total a pagar.
+8. Adaptación de colores al modo claro y oscuro.
+9. Componentes reutilizables mediante ThemedView y ThemedText.
 
-## Get a fresh project
+## 💰 Precio del producto
 
-When you're ready, run:
+| Producto | Precio |
+|---|---:|
+| Hamburguesa Clásica | $18.000 COP |
 
-```bash
-npm run reset-project
+El total se calcula multiplicando el precio del producto por la cantidad seleccionada.
+
+**Fórmula:**
+
+Total = Precio × Cantidad
+
+## 📂 Estructura del proyecto
+
+```text
+mi-app-pedidos/
+│
+├── assets/
+│
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx
+│   │   ├── index.tsx
+│   │   └── explore.tsx
+│   │
+│   ├── components/
+│   │   ├── ThemedView.tsx
+│   │   └── ThemedText.tsx
+│   │
+│   ├── constants/
+│   │
+│   └── hooks/
+│
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## ⚙️ Instalación
 
-### Other setup steps
+### 1. Clonar el repositorio
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+git clone URL_DEL_REPOSITORIO
+```
 
-## Learn more
+### 2. Ingresar a la carpeta
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+cd mi-app-pedidos
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 3. Instalar las dependencias
 
-## Join the community
+```bash
+npm install
+```
 
-Join our community of developers creating universal apps.
+### 4. Iniciar Expo
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
+
+Para abrir la aplicación en el navegador se puede presionar la tecla `w` en la terminal de Expo.
+
+## 🧩 Componentes principales
+
+**ThemedView**
+
+Componente encargado de adaptar el color de fondo según el tema del dispositivo.
+
+**ThemedText**
+
+Componente encargado de adaptar el color de los textos según el tema claro u oscuro.
+
+**Index**
+
+Pantalla principal donde se encuentra el producto, los controles de cantidad y el resumen del pedido.
+
+## 🧠 Conceptos aplicados
+
+- Componentes funcionales.
+- Props y estilos.
+- Manejo de estados con useState.
+- Eventos onPress.
+- Renderizado de información dinámica.
+- Condicionales para adaptar los temas.
+- Organización de componentes reutilizables.
+
+## 🔄 Control de versiones
+
+El desarrollo del proyecto se realiza mediante Git, registrando los avances utilizando commits para mantener un historial organizado de los cambios.
+
+## 👨‍💻 Autor
+
+Proyecto académico desarrollado como práctica de programación de aplicaciones móviles con React Native y Expo.
+
+## 📄 Conclusión
+
+El desarrollo de Mi App de Pedidos permite aplicar conocimientos fundamentales de React Native, comprendiendo el funcionamiento de los componentes, el manejo de estados y la creación de interfaces adaptables.
+
+Además, permite fortalecer el uso de herramientas de desarrollo y control de versiones mediante Git y GitHub.
